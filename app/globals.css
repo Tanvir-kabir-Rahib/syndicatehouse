@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f8f8;
+  --foreground: #13201c;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-solid: #ffffff;
+  --muted: #66756f;
+  --muted-bg: #eef2f0;
+  --border: rgba(18, 50, 39, 0.1);
+  --primary: #0e9f6e;
+  --primary-dark: #087a56;
+  --navy: #0c2430;
+  --cyan: #54d6d0;
+  --ring: rgba(14, 159, 110, 0.28);
+}
+
+.dark {
+  --background: #091310;
+  --foreground: #ecf7f2;
+  --card: rgba(18, 36, 30, 0.8);
+  --card-solid: #10231d;
+  --muted: #97aaa2;
+  --muted-bg: #152b24;
+  --border: rgba(181, 226, 210, 0.11);
+  --primary: #38d39f;
+  --primary-dark: #20b986;
+  --navy: #071612;
+  --cyan: #62dfda;
+  --ring: rgba(56, 211, 159, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(53, 199, 151, 0.12), transparent 28rem),
+    radial-gradient(circle at 88% 10%, rgba(84, 214, 208, 0.1), transparent 24rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(56, 211, 159, 0.28);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.font-display {
+  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(9, 28, 21, 0.03),
+    0 12px 36px rgba(9, 28, 21, 0.045);
+  backdrop-filter: blur(18px);
+}
+
+.surface-solid {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 36px rgba(9, 28, 21, 0.045);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.bg-muted {
+  background: var(--muted-bg);
+}
+
+.border-subtle {
+  border-color: var(--border);
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #0b8a61 8%, #15b982 48%, #239bb0 92%);
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .gradient-text {
+  background: linear-gradient(110deg, #76e9be 8%, #43dba8 48%, #70e4df 92%);
+  background-clip: text;
+  color: transparent;
+}
+
+.dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
